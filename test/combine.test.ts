@@ -8,8 +8,8 @@ describe("combined resolvers", () => {
     const acceptor = createTestAcceptor();
 
     const resolver = combineResolvers([
-      createResourcesResolver("folder"),
-      createResourcesResolver("archive.jar"),
+      await createResourcesResolver("folder"),
+      await createResourcesResolver("archive.jar"),
     ]);
 
     await resolver.extract(acceptor);

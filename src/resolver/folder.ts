@@ -1,4 +1,4 @@
-import { readFileSync } from "fs";
+import { readFile } from "fs/promises";
 import { join } from "path/posix";
 import type { Acceptable } from "../acceptor/index.js";
 import type { ContextLike } from "../context.js";
@@ -23,7 +23,7 @@ export default class FolderResolver<
     acceptor: DataConsumerWithoutContext<Acceptable>,
     path = ".",
   ) {
-    const children = listChildren(join(this.folder, path));
+    const children = await listChildren(join(this.folder, path));
 
     const files = children.filter((it) => it.info.isFile());
     await Promise.all(
@@ -31,7 +31,7 @@ export default class FolderResolver<
         const relative = join(path, it.name);
         await acceptor(
           relative,
-          promiseData(async () => readFileSync(it.path)),
+          promiseData(() => readFile(it.path)),
         );
       }),
     );

@@ -1,5 +1,5 @@
-import { existsSync, statSync } from "fs";
-import { extname, join, resolve } from "path";
+import { exists, stat } from "node:fs/promises";
+import { extname, join, resolve } from "node:path";
 import type { Acceptable } from "../acceptor/index.js";
 import type { PacksConfig } from "../config.js";
 import { getConfig } from "../config.js";
@@ -12,7 +12,7 @@ import type {
   ResolverOptions,
 } from "../options.js";
 import type { PathInfo } from "../util.js";
-import { arrayOrSelf, exists, listChildren, orderBy } from "../util.js";
+import { arrayOrSelf, listChildren, notNull, orderBy } from "../util.js";
 import ArchiveResolver from "./archive.js";
 import FolderResolver from "./folder.js";
 import type { Resolver } from "./index.js";
@@ -37,11 +37,11 @@ function tryCreateResolver<Context extends ContextLike>(
   return null;
 }
 
-export function createResolver(
+export async function createResolver(
   options: ResolverOptions,
-): Resolver<Acceptable, BaseContext> {
+): Promise<Resolver<Acceptable, BaseContext>> {
   const path = options.from;
-  const info = statSync(path);
+  const info = await stat(path);
   const resolver = tryCreateResolver({ path, info }, options, {
     logger: loggerOf(options),
   });
@@ -53,17 +53,25 @@ export function createResolver(
   return resolver;
 }
 
-function createResolversFor<Context extends ContextLike>(
+type ResolverWithSource<Context> = Resolver<
+  Acceptable,
+  Context & { source: string }
+>;
+
+async function createResolversFor<Context extends ContextLike>(
   options: Omit<ResolverOptions, "from">,
   from: string,
   context: Context,
-  config: PacksConfig = getConfig(from),
-): Resolver<Acceptable, Context & { source: string }>[] {
-  if (!existsSync(from)) {
+  config?: PacksConfig,
+): Promise<ResolverWithSource<Context>[]> {
+  if (!(await exists(from))) {
     throw new Error(`input directory not found: ${resolve(from)}`);
   }
 
-  const packs = listChildren(from)
+  if (!config) config = await getConfig(from);
+
+  const children = await listChildren(from);
+  const packs = children
     .map((it) => ({ ...it, config: config.packs[it.name] }))
     .filter((it) => !it.config?.disabled);
 
@@ -80,19 +88,21 @@ function createResolversFor<Context extends ContextLike>(
         return resolver;
       });
     })
-    .filter(exists);
+    .filter(notNull);
 
   return resolvers;
 }
-export function createResolvers(
+export async function createResolvers(
   options: CombinedResolverOptions,
   config?: PacksConfig,
-) {
+): Promise<ResolverWithSource<BaseContext>[]> {
   const logger = loggerOf(options);
   const context: BaseContext = { logger };
-  const resolvers = arrayOrSelf(options.from).flatMap((from) =>
-    createResolversFor(options, from, context, config),
-  );
+  const resolvers = await Promise.all(
+    arrayOrSelf(options.from).map((from) =>
+      createResolversFor(options, from, context, config),
+    ),
+  ).then((it) => it.flat());
   logger.info(`Found ${resolvers.length} resource/data packs`);
   return resolvers;
 }

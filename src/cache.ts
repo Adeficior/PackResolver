@@ -1,16 +1,17 @@
 import crypto from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { exists, readFile, writeFile } from "node:fs/promises";
 import type { Acceptable, Acceptor } from "./acceptor";
 import type { ContextLike } from "./context";
 import { filterAcceptor } from "./filter";
 import { afterFinalize } from "./middleware";
 
-function parseCacheFile(path: string) {
+async function parseCacheFile(path: string) {
   const map = new Map<string, string>();
   const seperator = " ";
 
-  if (existsSync(path)) {
-    readFileSync(path)
+  if (await exists(path)) {
+    const content = await readFile(path);
+    content
       .toString()
       .split("\n")
       .map((it) => it.trim())
@@ -28,7 +29,7 @@ function writeCacheFile(cacheFile: string, nextCache: Map<string, string>) {
   const encoded = [...nextCache.entries()]
     .map(([key, value]) => `${key} ${value}`)
     .join("\n");
-  writeFileSync(cacheFile, encoded);
+  writeFile(cacheFile, encoded);
 }
 
 function createHash(content: Acceptable): string {
@@ -39,12 +40,12 @@ function createHash(content: Acceptable): string {
   return hash.read();
 }
 
-export function cachedAcceptor<Context extends ContextLike>(
+export async function cachedAcceptor<Context extends ContextLike>(
   acceptor: Acceptor<Acceptable, Context>,
   cacheFile: string,
   cleanup?: (orphans: string[]) => Promise<void>,
-): Acceptor<Acceptable, Context> {
-  const lastCache = parseCacheFile(cacheFile);
+): Promise<Acceptor<Acceptable, Context>> {
+  const lastCache = await parseCacheFile(cacheFile);
   const nextCache = new Map<string, string>();
 
   const orphans = () => {

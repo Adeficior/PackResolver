@@ -4,7 +4,7 @@ import createResourcesResolver from "./resources";
 
 describe("archives", () => {
   it("is able to extract files from archives", async () => {
-    const resolver = createResourcesResolver("archive.jar");
+    const resolver = await createResourcesResolver("archive.jar");
     const acceptor = createTestAcceptor();
 
     await resolver.extract(acceptor);

@@ -1,6 +1,7 @@
-import { exists, mkdir, readdir, unlink, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { readdir, unlink, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import type { Acceptor } from ".";
+import { ensureParentDir } from "../util";
 
 export type FolderAcceptorOptions = {
   clean?: boolean;
@@ -26,9 +27,7 @@ export function writeToFolder(
 
       const out = join(path, subPath);
 
-      if (!(await exists(dirname(out)))) {
-        await mkdir(dirname(out), { recursive: true });
-      }
+      await ensureParentDir(out);
       await writeFile(out, await data);
     },
   };

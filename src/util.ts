@@ -1,9 +1,10 @@
 import crypto from "node:crypto";
 import type { Stats } from "node:fs";
-import { readdirSync, statSync } from "node:fs";
+import { exists, mkdir, readdir, stat } from "node:fs/promises";
+import { dirname } from "node:path";
 import { join } from "node:path/posix";
 
-export function exists<T>(value?: T | null): value is T {
+export function notNull<T>(value?: T | null): value is T {
   return (value ?? null) !== null;
 }
 
@@ -17,12 +18,15 @@ export interface PathInfo {
   info: Stats;
 }
 
-export function listChildren(dir: string): PathInfo[] {
-  const unsorted = readdirSync(dir).map((name) => {
-    const path = join(dir, name);
-    const info = statSync(path);
-    return { name, path, info };
-  });
+export async function listChildren(dir: string): Promise<PathInfo[]> {
+  const children = await readdir(dir);
+  const unsorted = await Promise.all(
+    children.map(async (name) => {
+      const path = join(dir, name);
+      const info = await stat(path);
+      return { name, path, info };
+    }),
+  );
   return orderBy(unsorted, (it) => it.name);
 }
 
@@ -45,4 +49,14 @@ export function orderBy<T, C extends Comparable>(
     const [va, vb] = [a, b].map(selector) as [C, C];
     return va > vb ? 1 : -1;
   });
+}
+
+export function ensureParentDir(path: string) {
+  return ensureDir(dirname(path));
+}
+
+export async function ensureDir(path: string) {
+  if (!(await exists(path))) {
+    await mkdir(path, { recursive: true });
+  }
 }

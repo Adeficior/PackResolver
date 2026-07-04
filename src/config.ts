@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "fs";
+import { exists, readFile } from "fs/promises";
 import { join } from "path";
 
 export type PacksConfig = {
@@ -11,9 +11,9 @@ export interface PackConfig {
   disabled?: boolean;
 }
 
-export function getConfig(dir: string): PacksConfig {
+export async function getConfig(dir: string): Promise<PacksConfig> {
   const path = join(dir, "config.json");
-  if (!existsSync(path)) return { packs: {} };
-  const raw = readFileSync(path).toString();
-  return JSON.parse(raw);
+  if (!(await exists(path))) return { packs: {} };
+  const raw = await readFile(path);
+  return JSON.parse(raw.toString());
 }

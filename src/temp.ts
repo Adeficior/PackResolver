@@ -1,14 +1,14 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 export type TempDir = {
   path: string;
-  removeCallback?: () => void;
+  removeCallback?: () => Promise<void> | void;
 };
 
-export default function createTempDir() {
-  const path = mkdtempSync(join(tmpdir(), "merger-"));
-  const removeCallback = () => rmSync(path, { recursive: true, force: true });
+export default async function createTempDir() {
+  const path = await mkdtemp(join(tmpdir(), "merger-"));
+  const removeCallback = () => rm(path, { recursive: true, force: true });
   return { path, removeCallback };
 }

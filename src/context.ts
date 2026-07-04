@@ -1,7 +1,7 @@
 import type { Acceptor } from "./acceptor";
 import { extendLoggerContext, type Logger } from "./logger";
 import type { Resolver } from "./resolver";
-import { exists } from "./util";
+import { notNull } from "./util";
 
 export type ContextLike = Record<string, unknown>;
 
@@ -12,7 +12,7 @@ export type BaseContext = {
 function hasLogger(context: ContextLike): context is BaseContext {
   return (
     "logger" in context &&
-    exists(context.logger) &&
+    notNull(context.logger) &&
     "info" in (context.logger as Logger)
   );
 }

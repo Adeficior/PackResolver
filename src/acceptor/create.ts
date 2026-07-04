@@ -3,7 +3,7 @@ import type { Acceptor } from ".";
 import { writeToArchive } from "./archive";
 import { writeToFolder } from "./folder";
 
-export function createAcceptor(path: string): Acceptor {
+export async function createAcceptor(path: string): Promise<Acceptor> {
   if ([".zip", ".jar"].includes(extname(path))) return writeToArchive(path);
   return writeToFolder(path);
 }

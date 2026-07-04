@@ -1,7 +1,7 @@
 import { minimatch } from "minimatch";
 import type { Acceptor } from "./acceptor";
 import type { ContextLike } from "./context";
-import { exists, uniq } from "./util";
+import { notNull, uniq } from "./util";
 
 export function distributedAcceptor<Data, Context extends ContextLike>(
   patterns: Record<string, Acceptor<Data, Context>>,
@@ -9,7 +9,7 @@ export function distributedAcceptor<Data, Context extends ContextLike>(
 ): Acceptor<Data, Context> {
   const finalizes = uniq([...Object.values(patterns), fallback])
     .map((it) => it?.finalize?.bind(it))
-    .filter(exists);
+    .filter(notNull);
   return {
     accept: (path, data, ...args) => {
       const matching = Object.entries(patterns).find(([pattern]) =>

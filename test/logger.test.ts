@@ -53,7 +53,7 @@ describe("tests regarding the logger", () => {
 it("does not log to console with silent option", async () => {
   console.info = mock();
 
-  const resolver = createResourcesResolver("folder", {
+  const resolver = await createResourcesResolver("folder", {
     logger: silentLogger(),
   });
   const acceptor = createTestAcceptor();
@@ -65,7 +65,7 @@ it("does not log to console with silent option", async () => {
 
 it("gets context from resolver", async () => {
   const logger = createTestLogger();
-  const resolver = createResourcesResolver("folder", { logger });
+  const resolver = await createResourcesResolver("folder", { logger });
   const acceptor = simpleAcceptor((_path, _data, context) => {
     context.logger.info("received");
   });
@@ -82,7 +82,7 @@ it("gets context from resolver", async () => {
 
 it("gets additional context from resolver", async () => {
   const logger = createTestLogger();
-  const resolver = createResourcesResolver("folder", { logger });
+  const resolver = await createResourcesResolver("folder", { logger });
   const acceptor = simpleAcceptor((_path, _data, context) => {
     context.logger.info("received");
   });

@@ -4,7 +4,7 @@ import createResourcesResolver from "./resources";
 
 describe("filters using include option", () => {
   it("filters using single include", async () => {
-    const resolver = createResourcesResolver("folder", {
+    const resolver = await createResourcesResolver("folder", {
       include: "data/*/tags/**/*.json",
     });
     const acceptor = createTestAcceptor();
@@ -19,7 +19,7 @@ describe("filters using include option", () => {
   });
 
   it("filters using single include in array", async () => {
-    const resolver = createResourcesResolver("folder", {
+    const resolver = await createResourcesResolver("folder", {
       include: ["data/*/recipe/**/*.json"],
     });
     const acceptor = createTestAcceptor();
@@ -33,7 +33,7 @@ describe("filters using include option", () => {
   });
 
   it("filters using multiple includes", async () => {
-    const resolver = createResourcesResolver("folder", {
+    const resolver = await createResourcesResolver("folder", {
       include: ["data/minecraft/recipe/**/*.json", "data/example/**/*.json"],
     });
     const acceptor = createTestAcceptor();
@@ -46,11 +46,12 @@ describe("filters using include option", () => {
       "data/minecraft/recipe/cooked_beef.json",
     ]);
   });
-  const resolver = createResourcesResolver("folder", {
-    include: [],
-  });
 
   it("filters using empty include array", async () => {
+    const resolver = await createResourcesResolver("folder", {
+      include: [],
+    });
+
     const acceptor = createTestAcceptor();
 
     await resolver.extract(acceptor);
@@ -61,7 +62,7 @@ describe("filters using include option", () => {
 
 describe("filters using exclude option", () => {
   it("filters using single exclude", async () => {
-    const resolver = createResourcesResolver("folder", {
+    const resolver = await createResourcesResolver("folder", {
       exclude: "data/*/tags/**",
     });
     const acceptor = createTestAcceptor();
@@ -75,7 +76,7 @@ describe("filters using exclude option", () => {
   });
 
   it("filters using single exclude in array", async () => {
-    const resolver = createResourcesResolver("folder", {
+    const resolver = await createResourcesResolver("folder", {
       exclude: ["data/*/recipe/**"],
     });
     const acceptor = createTestAcceptor();
@@ -90,7 +91,7 @@ describe("filters using exclude option", () => {
   });
 
   it("filters using multiple exclude", async () => {
-    const resolver = createResourcesResolver("folder", {
+    const resolver = await createResourcesResolver("folder", {
       exclude: ["data/minecraft/recipe/**/*.json", "data/example/**"],
     });
     const acceptor = createTestAcceptor();
@@ -104,7 +105,7 @@ describe("filters using exclude option", () => {
   });
 
   it("filters using empty exclude array", async () => {
-    const resolver = createResourcesResolver("folder", { exclude: [] });
+    const resolver = await createResourcesResolver("folder", { exclude: [] });
     const acceptor = createTestAcceptor();
 
     await resolver.extract(acceptor);
@@ -114,7 +115,7 @@ describe("filters using exclude option", () => {
 });
 
 it("ignores exclude if include is set", async () => {
-  const resolver = createResourcesResolver("folder", {
+  const resolver = await createResourcesResolver("folder", {
     exclude: "data/*/tags/**",
     include: "data/minecraft/**/*.json",
   });

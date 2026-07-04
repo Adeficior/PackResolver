@@ -35,9 +35,9 @@ export function combineResolvers<Data, Context extends ContextLike>(
   };
 }
 
-export function createCombinedResolver(
+export async function createCombinedResolver(
   options: CombinedResolverOptions & { async?: boolean },
 ) {
-  const resolvers = createResolvers(options);
+  const resolvers = await createResolvers(options);
   return combineResolvers(resolvers, options);
 }

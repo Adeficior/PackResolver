@@ -12,7 +12,7 @@ describe("distributed acceptor", () => {
       "assets/**": dataAcceptor,
     });
 
-    const resolver = createResourcesResolver("archive.jar");
+    const resolver = await createResourcesResolver("archive.jar");
 
     await resolver.extract(acceptor);
 
@@ -31,7 +31,7 @@ describe("distributed acceptor", () => {
       fallbackAcceptor,
     );
 
-    const resolver = createResourcesResolver("archive.jar");
+    const resolver = await createResourcesResolver("archive.jar");
 
     await resolver.extract(acceptor);
 
