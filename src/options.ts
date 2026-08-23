@@ -1,16 +1,16 @@
 import type { Logger } from "./logger";
 
-export interface FilterOptions {
+export type FilterOptions = {
   exclude?: string | string[];
   include?: string | string[];
-}
+};
 
-export interface ResolverOptions extends FilterOptions {
+export type ResolverOptions = {
   from: string;
   logger?: Logger | false;
-}
+} & FilterOptions;
 
-export interface CombinedResolverOptions extends FilterOptions {
+export type CombinedResolverOptions = {
   from: string[] | string;
   logger?: Logger | false;
-}
+} & FilterOptions;

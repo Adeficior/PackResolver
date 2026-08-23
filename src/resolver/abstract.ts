@@ -1,6 +1,7 @@
 import type { Resolver, ResolverRunner } from ".";
 import type { DataConsumer } from "../acceptor";
-import { extendContext, type ContextLike } from "../context";
+import { extendContext } from "../context";
+import type { ContextLike } from "../context";
 
 export type DataConsumerWithoutContext<Data> = (
   path: string,

@@ -3,9 +3,10 @@ import { extname, join, resolve } from "node:path";
 import type { Acceptable } from "../acceptor/index.js";
 import type { PacksConfig } from "../config.js";
 import { getConfig } from "../config.js";
-import { type BaseContext, type ContextLike } from "../context.js";
+import type { BaseContext, ContextLike } from "../context.js";
 import { filterResolver } from "../filter.js";
-import { createLogger, silentLogger, type Logger } from "../logger.js";
+import { createLogger, silentLogger } from "../logger.js";
+import type { Logger } from "../logger.js";
 import type {
   CombinedResolverOptions,
   FilterOptions,

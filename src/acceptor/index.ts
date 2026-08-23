@@ -12,13 +12,13 @@ export type DataConsumer<
   context: Context,
 ) => void | false | Promise<void | false>;
 
-export interface Acceptor<
+export type Acceptor<
   Data = Acceptable,
   Context extends ContextLike = BaseContext,
-> {
+> = {
   accept: DataConsumer<Data, Context>;
   finalize?: () => void | Promise<void>;
-}
+};
 
 export function simpleAcceptor<
   Data = Acceptable,

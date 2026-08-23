@@ -1,13 +1,13 @@
 import { mock } from "bun:test";
 import type { Acceptor, DataConsumer } from "../index.js";
 
-export interface TestAcceptor extends Required<Acceptor> {
+export type TestAcceptor = {
   at(path: string): string | null;
 
   paths(): string[];
 
   jsonAt(path: string): string | null;
-}
+} & Required<Acceptor>;
 
 export function createTestAcceptor(): TestAcceptor {
   const received = new Map<string, string>();

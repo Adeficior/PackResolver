@@ -1,4 +1,5 @@
-import { styleText, type InspectColor } from "node:util";
+import { styleText } from "node:util";
+import type { InspectColor } from "node:util";
 import type { ContextLike } from "./context";
 
 type Logable = string | number | boolean | null | undefined;

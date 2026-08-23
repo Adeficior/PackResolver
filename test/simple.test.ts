@@ -1,10 +1,6 @@
 import { describe, expect, it, mock } from "bun:test";
-import {
-  afterFinalize,
-  combineResolvers,
-  distributedAcceptor,
-  type Acceptor,
-} from "../src";
+import { afterFinalize, combineResolvers, distributedAcceptor } from "../src";
+import type { Acceptor } from "../src";
 import { filterAcceptor, filterResolver } from "../src/filter";
 import { createTestResolver } from "../src/testing";
 

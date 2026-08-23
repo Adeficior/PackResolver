@@ -1,12 +1,10 @@
-import { readFile } from "fs/promises";
-import { join } from "path/posix";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path/posix";
 import type { Acceptable } from "../acceptor/index.js";
 import type { ContextLike } from "../context.js";
 import { listChildren } from "../util.js";
-import {
-  AbstractResolver,
-  type DataConsumerWithoutContext,
-} from "./abstract.js";
+import { AbstractResolver } from "./abstract.js";
+import type { DataConsumerWithoutContext } from "./abstract.js";
 import promiseData from "./dataPromise.js";
 
 export default class FolderResolver<

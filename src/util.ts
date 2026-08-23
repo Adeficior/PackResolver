@@ -12,11 +12,11 @@ export function uniq<T>(values: T[]) {
   return values.filter((a, ia) => !values.some((b, ib) => ib < ia && a === b));
 }
 
-export interface PathInfo {
+export type PathInfo = {
   path: string;
   name: string;
   info: Stats;
-}
+};
 
 export async function listChildren(dir: string): Promise<PathInfo[]> {
   const children = await readdir(dir);

@@ -1,9 +1,5 @@
-import {
-  simpleResolver,
-  type Acceptable,
-  type Logger,
-  type Resolver,
-} from "../index.js";
+import { simpleResolver } from "../index.js";
+import type { Acceptable, Logger, Resolver } from "../index.js";
 import { createTestLogger } from "./logger.js";
 
 export function createTestResolver<Data = Acceptable>(

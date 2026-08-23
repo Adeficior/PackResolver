@@ -1,5 +1,6 @@
-import { type Acceptor, type DataConsumer } from "./acceptor";
-import { extendContext, type ContextLike } from "./context";
+import type { Acceptor, DataConsumer } from "./acceptor";
+import { extendContext } from "./context";
+import type { ContextLike } from "./context";
 
 export function afterFinalize<Data, Context extends ContextLike>(
   acceptor: Acceptor<Data, Context>,

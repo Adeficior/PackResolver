@@ -1,5 +1,6 @@
 import type { Acceptor } from "./acceptor";
-import { extendLoggerContext, type Logger } from "./logger";
+import { extendLoggerContext } from "./logger";
+import type { Logger } from "./logger";
 import type { Resolver } from "./resolver";
 import { notNull } from "./util";
 

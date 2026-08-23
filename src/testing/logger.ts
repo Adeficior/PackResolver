@@ -1,14 +1,15 @@
-import { mock, type Mock } from "bun:test";
+import { mock } from "bun:test";
+import type { Mock } from "bun:test";
 import type { Logger } from "../logger.js";
 
-export interface TestLogger extends Logger {
+export type TestLogger = {
   reset(): void;
   info: Mock<Logger["info"]>;
   warn: Mock<Logger["warn"]>;
   error: Mock<Logger["error"]>;
   trace: Mock<Logger["error"]>;
   debug: Mock<Logger["error"]>;
-}
+} & Logger;
 
 export function createTestLogger(): TestLogger {
   const error = mock<Logger["error"]>();

@@ -1,10 +1,8 @@
 import ZIP from "node-stream-zip";
 import type { Acceptable } from "../acceptor/index.js";
 import type { ContextLike } from "../context.js";
-import {
-  AbstractResolver,
-  type DataConsumerWithoutContext,
-} from "./abstract.js";
+import { AbstractResolver } from "./abstract.js";
+import type { DataConsumerWithoutContext } from "./abstract.js";
 import promiseData from "./dataPromise.js";
 
 export default class ArchiveResolver<

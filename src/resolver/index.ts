@@ -7,12 +7,12 @@ export type ResolverRunner<
   Context extends ContextLike = BaseContext,
 > = (acceptor: Acceptor<Data, Context>) => Promise<void> | void;
 
-export interface Resolver<
+export type Resolver<
   Data = Acceptable,
   Context extends ContextLike = BaseContext,
-> {
+> = {
   extract: ResolverRunner<Data, Context>;
-}
+};
 
 class SimpleResolver<
   Data,
