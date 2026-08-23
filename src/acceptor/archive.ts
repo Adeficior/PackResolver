@@ -2,10 +2,13 @@ import { exists } from "node:fs/promises";
 import { zip } from "zip-a-folder";
 import type { Acceptor } from ".";
 import { afterFinalize } from "../middleware";
-import createTempDir from "../temp";
 import type { TempDir } from "../temp";
+import createTempDir from "../temp";
 import { ensureParentDir } from "../util";
 import { writeToFolder } from "./folder";
+
+// see https://github.com/maugenst/zip-a-folder/issues/73
+onmessage = null as never;
 
 export type ArchiveAcceptorOptions = {
   tempDir?: string;
