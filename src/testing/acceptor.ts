@@ -1,5 +1,5 @@
 import { mock } from "bun:test";
-import type { Acceptor, DataConsumer } from "../index.js";
+import type { Acceptor, DataConsumer } from "../index";
 
 export type TestAcceptor = {
   at(path: string): string | null;

@@ -1,22 +1,22 @@
 import { exists, stat } from "node:fs/promises";
 import { extname, join, resolve } from "node:path";
-import type { Acceptable } from "../acceptor/index.js";
-import type { PacksConfig } from "../config.js";
-import { getConfig } from "../config.js";
-import type { BaseContext, ContextLike } from "../context.js";
-import { filterResolver } from "../filter.js";
-import { createLogger, silentLogger } from "../logger.js";
-import type { Logger } from "../logger.js";
+import type { Acceptable } from "../acceptor/index";
+import type { PacksConfig } from "../config";
+import { getConfig } from "../config";
+import type { BaseContext, ContextLike } from "../context";
+import { filterResolver } from "../filter";
+import type { Logger } from "../logger";
+import { createLogger, silentLogger } from "../logger";
 import type {
   CombinedResolverOptions,
   FilterOptions,
   ResolverOptions,
-} from "../options.js";
-import type { PathInfo } from "../util.js";
-import { arrayOrSelf, listChildren, notNull, orderBy } from "../util.js";
-import ArchiveResolver from "./archive.js";
-import FolderResolver from "./folder.js";
-import type { Resolver } from "./index.js";
+} from "../options";
+import type { PathInfo } from "../util";
+import { arrayOrSelf, listChildren, notNull, orderBy } from "../util";
+import ArchiveResolver from "./archive";
+import FolderResolver from "./folder";
+import type { Resolver } from "./index";
 
 function createUnfilteredResolver<Context extends ContextLike>(
   { path, info }: Omit<PathInfo, "name">,

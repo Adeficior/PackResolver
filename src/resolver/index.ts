@@ -1,6 +1,6 @@
-import type { Acceptable, Acceptor } from "../acceptor/index.js";
-import type { BaseContext, ContextLike } from "../context.js";
-import { AbstractResolver } from "./abstract.js";
+import type { Acceptable, Acceptor } from "../acceptor/index";
+import type { BaseContext, ContextLike } from "../context";
+import { AbstractResolver } from "./abstract";
 
 export type ResolverRunner<
   Data = Acceptable,

@@ -1,6 +1,6 @@
-import { mock } from "bun:test";
 import type { Mock } from "bun:test";
-import type { Logger } from "../logger.js";
+import { mock } from "bun:test";
+import type { Logger } from "../logger";
 
 export type TestLogger = {
   reset(): void;

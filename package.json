@@ -3,7 +3,7 @@
    "version": "0.0.0-dev",
    "description": "Pack Resolver",
    "type": "module",
-   "packageManager": "bun@1.3.14",
+   "packageManager": "bun@1.4.0",
    "main": "./dist/index.js",
    "exports": {
       ".": "./dist/index.js",
@@ -52,6 +52,6 @@
    "dependencies": {
       "minimatch": "^10.2.5",
       "node-stream-zip": "^1.15.0",
-      "zip-a-folder": "^6.1.1"
+      "zip-a-folder": "^6.1.4"
    }
 }

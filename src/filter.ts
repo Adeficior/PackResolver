@@ -1,10 +1,10 @@
 import { minimatch } from "minimatch";
-import type { Acceptor } from "./acceptor/index.js";
-import type { ContextLike } from "./context.js";
-import { transformData } from "./middleware.js";
-import type { FilterOptions } from "./options.js";
-import type { Resolver, ResolverRunner } from "./resolver/index.js";
-import { arrayOrSelf } from "./util.js";
+import type { Acceptor } from "./acceptor/index";
+import type { ContextLike } from "./context";
+import { transformData } from "./middleware";
+import type { FilterOptions } from "./options";
+import type { Resolver, ResolverRunner } from "./resolver/index";
+import { arrayOrSelf } from "./util";
 
 type FilterFunction<Data, Context extends ContextLike> = (
   path: string,
