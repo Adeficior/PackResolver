@@ -1,5 +1,5 @@
 import { exists, stat } from "node:fs/promises";
-import { extname, join, resolve } from "node:path";
+import { join, resolve } from "node:path";
 import type { Acceptable } from "../acceptor/index";
 import type { PacksConfig } from "../config";
 import { getConfig } from "../config";
@@ -14,7 +14,7 @@ import type {
 } from "../options";
 import type { PathInfo } from "../util";
 import { arrayOrSelf, listChildren, notNull, orderBy } from "../util";
-import ArchiveResolver from "./archive";
+import ArchiveResolver, { isArchive } from "./archive";
 import FolderResolver from "./folder";
 import type { Resolver } from "./index";
 
@@ -22,7 +22,7 @@ function createUnfilteredResolver<Context extends ContextLike>(
   { path, info }: Omit<PathInfo, "name">,
   context: Context,
 ) {
-  if (info.isFile() && [".zip", ".jar"].includes(extname(path)))
+  if (info.isFile() && isArchive(path))
     return new ArchiveResolver(path, context);
   if (info.isDirectory()) return new FolderResolver(path, context);
   return null;
